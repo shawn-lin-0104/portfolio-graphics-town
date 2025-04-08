@@ -18,7 +18,8 @@
 import { GrWorld } from "../libs/CS559-Framework/GrWorld.js";
 import { WorldUI } from "../libs/CS559-Framework/WorldUI.js";
 
-import {main} from "../examples/main.js";
+import {main} from "./main.js";
+//import {main} from "../examples/main.js";
 
 /**m
  * The Graphics Town Main -
@@ -29,8 +30,10 @@ import {main} from "../examples/main.js";
 let world = new GrWorld({
     width: 800,
     height: 600,
-    groundplanesize: 20 // make the ground plane big enough for a world of stuff
+    groundplanesize: 20, // make the ground plane big enough for a world of stuff
+    renderparams: {shadowMapEnable: true}
 });
+
 
 // put stuff into the world
 // this calls the example code (that puts a lot of objects into the world)
@@ -42,6 +45,7 @@ main(world);
 ///////////////////////////////////////////////////////////////
 // because I did not store the objects I want to highlight in variables, I need to look them up by name
 // This code is included since it might be useful if you want to highlight your objects here
+
 function highlight(obName) {
     const toHighlight = world.objects.find(ob => ob.name === obName);
     if (toHighlight) {
@@ -51,10 +55,10 @@ function highlight(obName) {
     }
 }
 // of course, the student should highlight their own objects, not these
-highlight("SimpleHouse-5");
+/* highlight("SimpleHouse-5");
 highlight("Helicopter-0");
 highlight("Track Car");
-highlight("MorphTest");
+highlight("MorphTest"); */
 
 ///////////////////////////////////////////////////////////////
 // build and run the UI
