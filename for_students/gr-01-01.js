@@ -60,6 +60,16 @@ highlight("Helicopter-0");
 highlight("Track Car");
 highlight("MorphTest"); */
 
+
+highlight("Lake");
+highlight("volleyball_court");
+highlight("car_1");
+highlight("carousel");
+highlight("Mad_Tea_Party");
+highlight("rectangle_house_0");
+highlight("square_house_0");
+
+
 ///////////////////////////////////////////////////////////////
 // build and run the UI
 // only after all the objects exist can we build the UI

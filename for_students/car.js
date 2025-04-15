@@ -6,6 +6,7 @@ import { GrObject } from "../libs/CS559-Framework/GrObject.js";
 
 // define your vehicles here - remember, they need to be imported
 // into the "main" program
+let i = 1;
 export class Car extends GrObject {
     constructor(x = 0, y = 0, z = 0) {
         let group = new T.Group();
@@ -96,12 +97,30 @@ export class Car extends GrObject {
             lightMesh.position.z = 0.5;
             group.add(lightMesh);
 
+            let shine = new T.ConeGeometry(0.4, 3, 32);
+            let lightMaterial_2 = new T.MeshPhongMaterial({ color: "yellow", transparent: true, opacity: 0.5, shininess: 1000 });
+            let lightMesh_3 = new T.Mesh(shine, lightMaterial_2);
+            lightMesh_3.position.x = 3.5;
+            lightMesh_3.position.y = 1;
+            lightMesh_3.position.z = 0.5;
+            lightMesh_3.rotation.x = Math.PI / 2;
+            lightMesh_3.rotation.z = Math.PI / 2;
+            group.add(lightMesh_3);
+
             let light_2 = new T.SphereGeometry(0.25, 32, 32);
             let lightMesh_2 = new T.Mesh(light_2, lightMaterial);
             lightMesh_2.position.x = 3.5;
             lightMesh_2.position.y = 1;
             lightMesh_2.position.z = -0.5;
             group.add(lightMesh_2);
+
+            let lightMesh_4 = new T.Mesh(shine, lightMaterial_2);
+            lightMesh_4.position.x = 3.5;
+            lightMesh_4.position.y = 1;
+            lightMesh_4.position.z = -0.5;
+            lightMesh_4.rotation.x = Math.PI / 2;
+            lightMesh_4.rotation.z = Math.PI / 2;
+            group.add(lightMesh_4);
         }
         else{
             let light = new T.SphereGeometry(0.25, 32, 32);
@@ -118,6 +137,23 @@ export class Car extends GrObject {
             lightMesh_2.position.y = 1;
             lightMesh_2.position.z = -0.5;
             group.add(lightMesh_2);
+
+            let shine = new T.ConeGeometry(0.4, 3, 32);
+            let lightMaterial_2 = new T.MeshPhongMaterial({ color: "yellow", transparent: true, opacity: 0.5, shininess: 1000 });
+            let lightMesh_3 = new T.Mesh(shine, lightMaterial_2);
+            lightMesh_3.position.x = -3.5;
+            lightMesh_3.position.y = 1;
+            lightMesh_3.position.z = 0.5;
+            lightMesh_3.rotation.z = -Math.PI / 2;
+            group.add(lightMesh_3);
+
+            let lightMesh_4 = new T.Mesh(shine, lightMaterial_2);
+            lightMesh_4.position.x = -3.5;
+            lightMesh_4.position.y = 1;
+            lightMesh_4.position.z = -0.5;
+            lightMesh_4.rotation.z = -Math.PI / 2;
+            group.add(lightMesh_4);
+
         }
         
 
@@ -127,22 +163,22 @@ export class Car extends GrObject {
 
 
 
-        super("car", group);
-        this.rideable = group;
-        console.log(this.rideable);
+        super(`car_${i++}`, group);
+        //this.rideable = group;
 
         this.forward = true;
     }
 
     stepWorld(delta, timeOfDay) {
+        let factor = delta / 20;
         if (this.objects[0].position.x < 0 && this.forward){
-            this.objects[0].translateX(0.1);
+            this.objects[0].translateX(0.1 * factor);
         }
         if (this.objects[0].position.x >= 0 && this.forward){
             this.forward = false;
         }
         if (this.objects[0].position.x > -17 && !this.forward){
-            this.objects[0].translateX(-0.1);
+            this.objects[0].translateX(-0.1 * factor);
         }
         if (this.objects[0].position.x <= -17 && !this.forward){
             this.forward = true;

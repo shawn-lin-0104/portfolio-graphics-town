@@ -2,7 +2,8 @@ import * as T from "../libs/CS559-Three/build/three.module.js";
 import { GrObject } from "../libs/CS559-Framework/GrObject.js";
 
 let t1 = new T.TextureLoader().load("./house.png");
-
+let r_count = 0;
+let t_count = 0;
 export class House extends GrObject {
     constructor() {
         let geometry = new T.BufferGeometry();
@@ -146,7 +147,7 @@ export class House extends GrObject {
         let mesh = new T.Mesh(geometry, material);
         //mesh.castShadow = true;
         mesh.receiveShadow = true;
-        super("Dice", mesh);
+        super(`rectangle_house_${r_count++}`, mesh);
     }
 
 }
@@ -286,7 +287,7 @@ export class House_Triangle extends GrObject {
         let mesh = new T.Mesh(geometry, material);
         //mesh.castShadow = true;
         mesh.receiveShadow = true;
-        super("Dice", mesh);
+        super(`square_house_${t_count++}`, mesh);
     }
 
 }
