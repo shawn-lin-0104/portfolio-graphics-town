@@ -64,6 +64,7 @@ highlight("MorphTest"); */
 highlight("Lake");
 highlight("volleyball_court");
 highlight("car_1");
+highlight("truck");
 highlight("carousel");
 highlight("Mad_Tea_Party");
 highlight("rectangle_house_0");
